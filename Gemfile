@@ -1,6 +1,11 @@
 source "https://rubygems.org"
 
-gem "jekyll", "~> 4.3.0"
+ruby "~> 3.4.0"
+
+gem "jekyll", "4.3.4"
+# Required by Jekyll 4.3 and SafeYAML; no longer default gems in Ruby 3.4.
+gem "base64", "~> 0.2"
+gem "csv", "~> 3.3"
 gem "webrick", "~> 1.8"
 
 group :jekyll_plugins do
