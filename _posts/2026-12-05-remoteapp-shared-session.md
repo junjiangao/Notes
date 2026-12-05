@@ -3,6 +3,7 @@ title: RemoteApp：一个会话，多个独立窗口
 description: 把协议连接、登录会话和本地窗口拆开，才能验证独立关闭、持续连接和追加启动。
 date: 2026-12-05 00:00:00 +0800
 topic: RemoteAppClient
+series: rust
 categories: [桌面]
 tags: [Rust, RDP, RemoteApp]
 permalink: /notes/remoteapp-shared-session/

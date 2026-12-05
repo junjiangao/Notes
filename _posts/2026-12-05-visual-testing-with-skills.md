@@ -3,6 +3,7 @@ title: 桌面视觉验收：只把必要截图交给视觉代理
 description: 一个不依赖无障碍树的测试设计，把截屏、判定、输入和最终文件验证分开。
 date: 2026-12-05 00:00:00 +0800
 topic: 桌面测试设计
+series: practice
 categories: [桌面]
 tags: [自动化, Codex]
 permalink: /notes/visual-testing-with-skills/

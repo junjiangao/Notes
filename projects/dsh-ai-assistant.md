@@ -33,3 +33,6 @@ Rust 运维 CLI → 安装、诊断、升级 → systemd 用户服务
 - [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/8c43ba86299c68caa41671ef139c5e23053a71e2)
 - [运维 CLI 设计](https://github.com/junjiangao/dsh-ai-assistant/blob/8c43ba86299c68caa41671ef139c5e23053a71e2/docs/design/rust-operations-cli.md)
 - [开发笔记：升级什么时候才算成功]({{ '/notes/dsh-upgrade-verification/' | relative_url }})
+- [DSH Tavily：搜索提供者]({{ '/notes/dsh-tavily-provider/' | relative_url }})
+- [DSH MCP Manager：配置来源与运行状态]({{ '/notes/dsh-mcp-manager-scopes/' | relative_url }})
+- [DSH Remote SSH：远程工作区]({{ '/notes/dsh-remote-ssh-workspaces/' | relative_url }})

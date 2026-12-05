@@ -3,6 +3,7 @@ title: RDP 断开诊断的证据边界
 description: 将明确原因、相关线索和未知分开，并只保留定位所需的会话元数据。
 date: 2026-12-05 00:00:00 +0800
 topic: RDP Monitor
+series: rust
 categories: [运维]
 tags: [RDP, Windows]
 permalink: /notes/rdp-disconnect-evidence/

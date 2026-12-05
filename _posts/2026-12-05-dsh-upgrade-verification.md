@@ -3,6 +3,7 @@ title: DSH 助手：升级什么时候才算成功
 description: 受管重启只是中间一步；升级还要验证新版本、服务健康与恢复路径。
 date: 2026-12-05 00:00:00 +0800
 topic: DSH 助手
+series: practice
 categories: [运维]
 tags: [Rust, systemd]
 permalink: /notes/dsh-upgrade-verification/

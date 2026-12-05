@@ -34,3 +34,4 @@ Rust RDP 连接与认证 → RAIL 应用与窗口事件
 
 - [公开源码与 README](https://github.com/junjiangao/RemoteAppClient/tree/3be2ba9a1e34752e73a7dcd01b93bfd18ed82e06)
 - [开发笔记：一个会话，多个独立窗口]({{ '/notes/remoteapp-shared-session/' | relative_url }})
+- [Rust 开发笔记：位图与窗口重绘]({{ '/notes/rust-remoteapp-rendering/' | relative_url }})

@@ -29,3 +29,4 @@ WTS 当前会话补查           ─┘
 - [公开源码与 README](https://github.com/junjiangao/rdp_monitor/tree/0396f548c23601049c9c365b732f1c3e1a077218)
 - [Windows CI 记录](https://github.com/junjiangao/rdp_monitor/actions/runs/46211668755)
 - [开发笔记：RDP 断开诊断的证据边界]({{ '/notes/rdp-disconnect-evidence/' | relative_url }})
+- [Rust 开发笔记：Windows 服务与会话注销]({{ '/notes/rust-rdp-monitor-service/' | relative_url }})
