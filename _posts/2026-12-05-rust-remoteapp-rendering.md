@@ -6,6 +6,7 @@ topic: "Rust · RemoteAppClient"
 series: rust
 categories: [Rust]
 tags: [Rust]
+repository: https://github.com/junjiangao/RemoteAppClient
 permalink: /notes/rust-remoteapp-rendering/
 project: /projects/remoteapp-client/
 ---

@@ -6,7 +6,7 @@
     <p class="card-area">{{ p.area }}</p>
     <h3><a href="{{ project_path | relative_url }}">{{ p.title }}</a></h3>
     <p>{{ p.summary }}</p>
-    <a class="more" href="{{ project_path | relative_url }}" aria-label="查看 {{ p.title }} 的架构">架构与进展 <span aria-hidden="true">↗</span></a>
+    <div class="project-links"><a class="more" href="{{ project_path | relative_url }}" aria-label="查看 {{ p.title }} 的架构">架构与进展 <span aria-hidden="true">↗</span></a>{% if p.repository %}<a class="repo-link" href="{{ p.repository | escape }}" aria-label="查看 {{ p.title | escape }} 的 GitHub 仓库">GitHub</a>{% endif %}</div>
   </article>
 {% endfor %}
 </div>

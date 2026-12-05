@@ -6,6 +6,7 @@ topic: DSH 助手
 series: practice
 categories: [运维]
 tags: [Rust, systemd]
+repository: https://github.com/junjiangao/dsh-ai-assistant
 permalink: /notes/dsh-upgrade-verification/
 project: /projects/dsh-ai-assistant/
 ---

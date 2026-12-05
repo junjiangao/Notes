@@ -6,6 +6,7 @@ topic: "DSH 插件"
 series: dsh
 categories: [DSH 插件]
 tags: [DSH 插件]
+repository: https://github.com/junjiangao/dsh-web-search-tavily
 permalink: /notes/dsh-tavily-provider/
 project: /projects/dsh-ai-assistant/
 ---

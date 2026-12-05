@@ -6,6 +6,7 @@ topic: "DSH 插件"
 series: dsh
 categories: [DSH 插件]
 tags: [DSH 插件]
+repository: https://github.com/junjiangao/dsh-mcp-manager
 permalink: /notes/dsh-mcp-manager-scopes/
 project: /projects/dsh-ai-assistant/
 ---

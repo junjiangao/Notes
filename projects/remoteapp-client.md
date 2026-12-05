@@ -3,6 +3,7 @@ layout: page
 title: RemoteAppClient
 kicker: "PROJECT 02 / LINUX REMOTE APPLICATIONS"
 description: 面向 Linux 的 Rust RDP 客户端，让多个 Windows 远程应用共享一次登录，同时保留各自的本地窗口。
+repository: https://github.com/junjiangao/RemoteAppClient
 permalink: /projects/remoteapp-client/
 section: projects
 ---

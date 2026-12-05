@@ -6,6 +6,7 @@ topic: RDP Monitor
 series: rust
 categories: [运维]
 tags: [RDP, Windows]
+repository: https://github.com/junjiangao/rdp_monitor
 permalink: /notes/rdp-disconnect-evidence/
 project: /projects/rdp-monitor/
 ---

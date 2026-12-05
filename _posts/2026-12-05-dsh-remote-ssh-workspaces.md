@@ -6,6 +6,7 @@ topic: "DSH 插件"
 series: dsh
 categories: [DSH 插件]
 tags: [DSH 插件]
+repository: https://github.com/junjiangao/dsh-plugin-remote-ssh
 permalink: /notes/dsh-remote-ssh-workspaces/
 project: /projects/dsh-ai-assistant/
 ---

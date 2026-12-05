@@ -6,6 +6,7 @@ topic: "Rust · ccode"
 series: rust
 categories: [Rust]
 tags: [Rust]
+repository: https://github.com/junjiangao/ccode
 permalink: /notes/rust-ccode-profile-switching/
 ---
 ## 架构：配置档、凭据来源与子进程

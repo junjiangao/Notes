@@ -6,6 +6,7 @@ topic: 桌面测试设计
 series: practice
 categories: [桌面]
 tags: [自动化, Codex]
+reference_repository: https://github.com/trycua/cua
 permalink: /notes/visual-testing-with-skills/
 ---
 > 这是原型设计，不代表已在目标桌面完成实机验收。

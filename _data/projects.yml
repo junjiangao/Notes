@@ -1,5 +1,6 @@
 - number: "01"
   slug: dsh-ai-assistant
+  repository: https://github.com/junjiangao/dsh-ai-assistant
   title: DSH 助手
   area: 个人助手 / 服务运维
   summary: 在 DeepSeek Harness 上接入消息、记忆和调度，把安装和升级交给独立的 Rust CLI。
@@ -7,6 +8,7 @@
   palette: plum
 - number: "02"
   slug: remoteapp-client
+  repository: https://github.com/junjiangao/RemoteAppClient
   title: RemoteAppClient
   area: Linux 桌面 / Rust RDP
   summary: 在同一个 RDP 会话里显示多个独立的本地应用窗口，逐步替换兼容后端。
@@ -14,6 +16,7 @@
   palette: teal
 - number: "03"
   slug: rdp-monitor
+  repository: https://github.com/junjiangao/rdp_monitor
   title: RDP Monitor
   area: Windows 服务 / 会话诊断
   summary: 在 Windows 被控机上记录连接和断开证据，不采集远程桌面画面或会话内容。

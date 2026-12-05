@@ -1,0 +1,5 @@
+{% if page.repository %}
+  <p class="source-link"><a class="repo-link" href="{{ page.repository | escape }}">GitHub 源码仓库 <span aria-hidden="true">↗</span></a></p>
+{% elsif page.reference_repository %}
+  <p class="source-link"><a class="repo-link" href="{{ page.reference_repository | escape }}">参考仓库（上游项目） <span aria-hidden="true">↗</span></a></p>
+{% endif %}

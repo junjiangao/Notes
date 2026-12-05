@@ -3,6 +3,7 @@ layout: page
 title: RDP Monitor
 kicker: "PROJECT 03 / WINDOWS SESSION DIAGNOSTICS"
 description: Windows 被控端的会话诊断服务，记录连接状态和断开证据，不录制远程桌面或采集会话内容。
+repository: https://github.com/junjiangao/rdp_monitor
 permalink: /projects/rdp-monitor/
 section: projects
 ---

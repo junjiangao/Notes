@@ -6,6 +6,7 @@ layout: default
     <a class="back" href="{{ '/notes/' | relative_url }}">← 开发笔记</a>
     <p class="eyebrow">{{ page.topic | default: '站点归档' }} <span aria-hidden="true">/</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
     <h1>{{ page.title }}</h1>{% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    {% include repository-link.html %}
   </header>
   <div class="prose">{{ content }}</div>
   {% if page.project %}<p class="article-end"><a href="{{ page.project | relative_url }}">查看对应项目架构 →</a></p>{% endif %}

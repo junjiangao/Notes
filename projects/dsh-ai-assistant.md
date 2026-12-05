@@ -3,6 +3,7 @@ layout: page
 title: DSH 助手
 kicker: "PROJECT 01 / ASSISTANT OPERATIONS"
 description: 保留 DeepSeek Harness 运行时，把多入口、长期记忆和服务运维组织在同一个部署方案里。
+repository: https://github.com/junjiangao/dsh-ai-assistant
 permalink: /projects/dsh-ai-assistant/
 section: projects
 ---

@@ -6,6 +6,7 @@ topic: "Rust 系统工具"
 series: rust
 categories: [Rust]
 tags: [Rust]
+repository: https://github.com/junjiangao/rust-system-tools
 permalink: /notes/rust-iso-udisks2/
 ---
 ## 架构：Rust 负责协调，UDisks2 负责系统动作

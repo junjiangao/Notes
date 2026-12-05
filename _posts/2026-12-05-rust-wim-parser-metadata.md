@@ -6,6 +6,7 @@ topic: "Rust · WIM Parser"
 series: rust
 categories: [Rust]
 tags: [Rust]
+repository: https://github.com/junjiangao/wim-parser
 permalink: /notes/rust-wim-parser-metadata/
 ---
 ## 架构：文件头 → XML 资源 → 镜像条目

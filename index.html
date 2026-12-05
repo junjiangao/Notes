@@ -23,3 +23,11 @@ redirect_from:
   <div class="section-head"><div><p class="eyebrow">02 / 笔记</p><h2 id="notes-heading">开发笔记</h2></div><a href="{{ '/notes/' | relative_url }}">全部笔记 →</a></div>
   {% include post-list.html limit=4 %}
 </section>
+<section class="section author-card" aria-labelledby="author-heading">
+  <div><p class="eyebrow">03 / 关于作者</p><h2 id="author-heading">{{ site.data.profile.handle }}</h2><p>{{ site.data.profile.bio }}</p></div>
+  <ul aria-label="作者与站点链接">
+    <li><a href="{{ '/about/#contact' | relative_url }}">个人简介与联系方式 →</a></li>
+    <li><a href="{{ site.data.profile.github | escape }}">GitHub 主页 ↗</a></li>
+    <li><a href="{{ site.data.profile.site_repository | escape }}">Notes 仓库 ↗</a></li>
+  </ul>
+</section>

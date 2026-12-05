@@ -6,6 +6,7 @@ topic: RemoteAppClient
 series: rust
 categories: [桌面]
 tags: [Rust, RDP, RemoteApp]
+repository: https://github.com/junjiangao/RemoteAppClient
 permalink: /notes/remoteapp-shared-session/
 project: /projects/remoteapp-client/
 ---

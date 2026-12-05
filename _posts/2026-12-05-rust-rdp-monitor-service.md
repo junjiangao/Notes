@@ -6,6 +6,7 @@ topic: "Rust · RDP Monitor"
 series: rust
 categories: [Rust]
 tags: [Rust]
+repository: https://github.com/junjiangao/rdp_monitor
 permalink: /notes/rust-rdp-monitor-service/
 project: /projects/rdp-monitor/
 ---
