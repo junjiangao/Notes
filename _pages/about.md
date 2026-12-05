@@ -9,13 +9,11 @@ kicker: "ABOUT / 作者简介"
 
 {{ site.data.profile.bio }}
 
-可以从[项目索引]({{ '/projects/' | relative_url }})查看架构与实现边界，或到[开发笔记]({{ '/notes/' | relative_url }})阅读 DSH 插件、Rust 项目和桌面测试的具体做法。还没实测的场景会单独标出。
+<h2 id="site">从哪里开始</h2>
 
-<h2 id="contact">联系与源码</h2>
+想了解一个项目做什么、怎么实现，从[项目页]({{ '/projects/' | relative_url }})开始，里面有架构和源码入口。想看具体的问题怎么解决，可以读[开发笔记]({{ '/notes/' | relative_url }})：比如用一个 RDP 会话开多个窗口，或者给常驻服务做升级回滚。
+
+<h2 id="contact">联系</h2>
 
 - **GitHub 个人主页**：[{{ site.data.profile.handle }}]({{ site.data.profile.github }})
 - **Email**：[junjiangao@gmail.com](mailto:junjiangao@gmail.com)
-
-<h2 id="site">关于这个站点</h2>
-
-本站只公开技术总结和上面的联系邮箱，不刊登真实运行日志、主机信息、凭据或其它私人资料。页面不加载第三方统计、评论组件或外部字体，使用 Jekyll 构建，由 GitHub Pages 托管。
