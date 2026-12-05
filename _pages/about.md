@@ -5,9 +5,14 @@ description: 工程手记作者的个人简介、公开项目和联系入口。
 permalink: /about/
 kicker: "ABOUT / 作者简介"
 ---
+<div class="profile-intro" markdown="1">
+  {% include author-avatar.html size=108 variant="about" %}
+  <div markdown="1">
 ## 你好，我是 {{ site.data.profile.handle }}
 
 {{ site.data.profile.bio }}
+  </div>
+</div>
 
 <h2 id="site">从哪里开始</h2>
 

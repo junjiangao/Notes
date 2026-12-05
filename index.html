@@ -41,7 +41,10 @@ redirect_from:
   {% include post-list.html limit=4 %}
 </section>
 <section class="section author-card" aria-labelledby="author-heading">
-  <div><p class="eyebrow">03 / 关于作者</p><h2 id="author-heading">{{ site.data.profile.handle }}</h2><p>{{ site.data.profile.bio }}</p></div>
+  <div class="author-summary">
+    {% include author-avatar.html size=72 %}
+    <div><p class="eyebrow">03 / 关于作者</p><h2 id="author-heading">{{ site.data.profile.handle }}</h2><p>{{ site.data.profile.bio }}</p></div>
+  </div>
   <ul aria-label="作者与站点链接">
     <li><a href="{{ '/about/#contact' | relative_url }}">个人简介与联系方式 →</a></li>
     <li><a href="{{ site.data.profile.github | escape }}">GitHub 主页 ↗</a></li>
