@@ -14,9 +14,8 @@ kicker: "ABOUT / 作者简介"
 <h2 id="contact">联系与源码</h2>
 
 - **GitHub 个人主页**：[{{ site.data.profile.handle }}]({{ site.data.profile.github }})
-- **博客仓库**：[junjiangao/Notes]({{ site.data.profile.site_repository }})
 - **Email**：[junjiangao@gmail.com](mailto:junjiangao@gmail.com)
 
-## 公开边界
+<h2 id="site">关于这个站点</h2>
 
-本站只公开技术总结和上面的联系邮箱，不刊登真实运行日志、主机信息、凭据或其它私人资料。页面不加载第三方统计、评论组件或外部字体，由 GitHub Pages 托管。
+本站只公开技术总结和上面的联系邮箱，不刊登真实运行日志、主机信息、凭据或其它私人资料。页面不加载第三方统计、评论组件或外部字体，使用 Jekyll 构建，由 GitHub Pages 托管。

@@ -1,4 +1,3 @@
 handle: junjiangao
 github: https://github.com/junjiangao
-site_repository: https://github.com/junjiangao/Notes
 bio: 我做 Linux 桌面和远程应用相关的开源项目，也用 Rust 写系统工具，用 DeepSeek Harness 做助手插件。这里记录功能怎么实现、哪些取舍有效，以及还有什么没验证。
