@@ -1,6 +1,6 @@
 ---
-title: "RemoteAppClient：从 RDP 位图到 Linux 独立窗口"
-description: "拆开协议更新、共享帧缓冲和窗口重绘，定位黑边与重绘问题。"
+title: "RemoteApp 窗口出现黑边，先查哪一层"
+description: "从网络位图、共享帧缓冲到本地窗口，找出黑边在哪一步出现。"
 date: 2026-12-05 12:00:17 +0800
 topic: "Rust · RemoteAppClient"
 series: rust
@@ -10,12 +10,14 @@ repository: https://github.com/junjiangao/RemoteAppClient
 permalink: /notes/rust-remoteapp-rendering/
 project: /projects/remoteapp-client/
 ---
-## 架构：网络更新不是窗口重绘
+一个应用出现黑边，第一步不是马上改绘制代码。先用 Windows RemoteApp 客户端打开同一个应用做对照：如果两边都出现，优先核对服务端画面；如果只有 Linux 端出现，再查本地窗口裁剪和边距。
 
-自研路径把 RDP 基础位图更新解码后合成到共享帧缓冲，再按远端窗口的位置和可见区域绘制本地 X11/XWayland 窗口。只收到部分像素更新时，渲染器处理变化区域；本地窗口重新显露时，可以用已有帧缓冲重绘，不必等远端重新发送整屏。
+## 一次网络更新不等于一次窗口重画
 
-## 开发笔记：黑边先比对三个坐标系
+客户端把远端 RDP 位图更新合成到共享帧缓冲，再按照每个窗口的可见区域绘制到本地。网络只发来局部更新时，客户端只提交受影响的区域；本地窗口从遮挡中露出，也能直接用已有帧缓冲重绘，不必等 Windows 再发整屏。当前自研显示路线用 X11 或 XWayland。
 
-区分远端窗口外框、实际客户区和本地窗口可见区域。若 Windows 自己的 RemoteApp 客户端也出现黑边，优先比较服务端提供的画面；若仅 Linux 版重现，先查本地裁剪和边距。测试用公开或合成画面记录几何数据，不发布实际远程会话截图。基础位图链路已存在，但不代表图形扩展和不同合成器都完成验收。
+## 对照窗口外框、客户区和可见区域
+
+这三组坐标不一定相同。比如边距被多算了一次，本地切出来的区域就比客户区大；若远端帧缓冲里的对应区域本身就是黑色，则不同方向的排查要分开。用同一窗口状态对照两端，并记录几何数据，比仅凭一张黑边截图有用。
 
 参考：[公开源码与 README（3be2ba9）](https://github.com/junjiangao/RemoteAppClient/tree/3be2ba9a1e34752e73a7dcd01b93bfd18ed82e06)

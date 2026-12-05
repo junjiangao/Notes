@@ -7,29 +7,27 @@ repository: https://github.com/junjiangao/dsh-ai-assistant
 permalink: /projects/dsh-ai-assistant/
 section: projects
 ---
-## 项目解决什么
+DSH 助手适合想把 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 长期开着的人。它可以只提供本机 Web，也能接入 Telegram 等消息通道，保存跨会话记忆，并按计划发送消息。不需要为每个入口再部署一套助手。
 
-把一个本机使用的助手变成长期运行的 Linux 服务。Web 和消息渠道有不同的会话与审批边界，但不需要分别维护一套模型和工具运行时。系统既可以只开本机 Web，也可以按需启用消息通道和定时推送。
-
-## 架构
+## 从消息到助手
 
 ```text
 本机 Web / 消息适配器
-       ↓
-DeepSeek Harness + 独立插件
-       ├── 会话、角色与权限
-       ├── 长期记忆、会话索引和定时任务
-       └── 路由与投递
+        ↓
+DeepSeek Harness：模型、会话、工具和审批
+        ↓
+插件：消息投递、记忆、会话索引和定时任务
+
 Rust 运维 CLI → 安装、诊断、升级 → systemd 用户服务
 ```
 
-- **运行时**由 DeepSeek Harness 提供会话与工具能力。消息适配、路由、任务和记忆挂在插件层，不另造一套推理引擎。
-- **运维面**由独立 Rust CLI 管理，负责安装、诊断和服务生命周期。Web 默认只绑定回环接口；Web 与消息审批分别路由。
-- **组合部署**支持核心版与完整组合。运行中的通道配置可以单独重载；代码升级仍使用受管重启，不把两者混为一谈。
+Web 和消息通道虽然使用同一个助手，仍分别处理会话与审批。Web 默认只监听回环地址。安装时可以只选核心组合，之后再按需要加通道；修改一个通道的配置不必重启整个助手，替换运行中的代码则需要受管重启。
 
-## 当前进展
+## 从哪儿上手
 
-项目已记录本地和远程 Linux 正常升级，以及一次因通道自检超时触发的本地离线回滚。启动失败后的回滚、中途中断后的恢复和陈旧缓存导致的冷重建，仍需补真实 systemd 验收。
+只打算在本机用，先装核心组合，检查 Web 和记忆；需要消息通知时，再加一个通道。升级可先看运维笔记：项目已记录本地和远程 Linux 的正常升级，以及一次本地离线回滚。启动失败、升级被打断和陈旧缓存重建仍是各自独立的验收场景。
+
+## 源码与延伸阅读
 
 - [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/8c43ba86299c68caa41671ef139c5e23053a71e2)
 - [运维 CLI 设计](https://github.com/junjiangao/dsh-ai-assistant/blob/8c43ba86299c68caa41671ef139c5e23053a71e2/docs/design/rust-operations-cli.md)

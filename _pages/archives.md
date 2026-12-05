@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 归档
-description: 所有已公开的技术笔记。
+description: 按日期浏览开发笔记。
 permalink: /archives/
 ---
 <ul class="simple-list">

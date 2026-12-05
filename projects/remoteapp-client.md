@@ -7,31 +7,25 @@ repository: https://github.com/junjiangao/RemoteAppClient
 permalink: /projects/remoteapp-client/
 section: projects
 ---
-## 项目解决什么
+想在 Linux 上开一个 Windows 应用，不一定需要把整张 Windows 桌面搬过来。RemoteAppClient 的目标是让每个远程应用像一个普通窗口：可以单独切换、输入和关闭。开第二个应用时，两者还能共用第一次的 RDP 登录。
 
-使用远程应用时，用户通常想像操作本地程序一样切换窗口，不希望每开一个应用就新建一次 RDP 登录。项目在主分支开发自研 Rust 协议链路，把旧的 FreeRDP 实现保留为兼容对照。
-
-## 架构
+## 从 .rdp 文件到本地窗口
 
 ```text
-命令行 / .rdp 文件
-      ↓
-会话复用与启动队列
-      ↓
-Rust RDP 连接与认证 → RAIL 应用与窗口事件
-                         ↓
-                 共享帧缓冲 → 独立 X11 / XWayland 窗口
-                         ↑
-                      键盘和鼠标
+命令行 / .rdp 文件 → 登录与连接复用
+       ↓
+Rust RDP：位图、输入和 RAIL 窗口事件
+       ↓
+共享帧缓冲 → 各自的 X11 / XWayland 窗口
 ```
 
-- **协议层**负责连接、基础位图和 RemoteApp 的启动、关闭及窗口事件。
-- **会话层**允许应用按需追加到已有登录。等待远端回执时，区分明确失败与结果未知，不盲目重发。
-- **显示层**按可见区域从同一帧缓冲渲染。支持 EWMH 的桌面可以为远端主窗口单独展示任务栏身份。
+一个会话可以有多个应用，也可以随时追加。服务端的关闭事件告诉客户端哪个窗口已经消失，不需要因此退出整个会话。这个仓库的主分支开发自研 Rust 路线，以旧 FreeRDP 版本作为兼容对照。
 
-## 当前进展
+## 现在可以试什么
 
-已包含基础位图显示、键鼠、独立窗口及多应用复用。X11/XWayland 是当前本地渲染路线，不等于原生 Wayland。透明边缘、本地调整远端窗口大小、部分 RDP 图形扩展以及不同 Windows RDS 和桌面环境组合仍有验收和实现工作。
+基础位图、键鼠输入、多应用复用和独立窗口已经有实现。在 Linux 这一侧，自研显示目前走 X11 或 XWayland，不是原生 Wayland。透明边缘、本地调整远端窗口大小和部分图形扩展还不能按完整 RDP 客户端来期待。若遇到黑边，可以先读位图与窗口重绘那篇。
+
+## 源码与延伸阅读
 
 - [公开源码与 README](https://github.com/junjiangao/RemoteAppClient/tree/3be2ba9a1e34752e73a7dcd01b93bfd18ed82e06)
 - [开发笔记：一个会话，多个独立窗口]({{ '/notes/remoteapp-shared-session/' | relative_url }})

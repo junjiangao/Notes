@@ -11,7 +11,7 @@ kicker: "ABOUT / 作者简介"
 
 <h2 id="site">从哪里开始</h2>
 
-想了解一个项目做什么、怎么实现，从[项目页]({{ '/projects/' | relative_url }})开始，里面有架构和源码入口。想看具体的问题怎么解决，可以读[开发笔记]({{ '/notes/' | relative_url }})：比如用一个 RDP 会话开多个窗口，或者给常驻服务做升级回滚。
+想了解项目或找源码，去[项目页]({{ '/projects/' | relative_url }})。想看某个功能是怎么做出来的，就读[开发笔记]({{ '/notes/' | relative_url }})，例如[怎样用一个 RDP 会话打开多个窗口]({{ '/notes/remoteapp-shared-session/' | relative_url }})，或[怎么确认助手真的升级了]({{ '/notes/dsh-upgrade-verification/' | relative_url }})。
 
 <h2 id="contact">联系</h2>
 
