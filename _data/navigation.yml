@@ -1,0 +1,12 @@
+- title: 首页
+  path: /
+  section: home
+- title: 项目
+  path: /projects/
+  section: projects
+- title: 笔记
+  path: /notes/
+  section: notes
+- title: 关于
+  path: /about/
+  section: about

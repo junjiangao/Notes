@@ -1,17 +1,23 @@
 ---
-layout: home
-# 首页配置
-
-# 轮播图（可选）
-# banner:
-#   image: /assets/img/banner.jpg
-#   heading: 欢迎来到我的博客
-#   subheading: 记录技术与生活
-
-# 侧边栏配置
-sidebar:
-  avatar: /assets/img/avatar.jpg  # 可替换为你的头像
-  
-# 首页显示的文章数量
-posts_per_page: 5
+layout: default
+section: home
 ---
+<section class="hero" aria-labelledby="hero-title">
+  <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> 工程手记 / VOL. 01</p><h1 id="hero-title">把项目做出来，<br><em>也把取舍记下来。</em></h1>
+    <p class="lede">围绕 Linux 桌面、Windows 远程应用和个人助手，把架构、实现边界和验证结果放在一起。</p>
+    <div class="hero-links"><a class="button" href="{{ '/projects/' | relative_url }}">浏览项目 <span aria-hidden="true">↗</span></a><a href="{{ '/notes/' | relative_url }}">阅读开发笔记 →</a></div>
+  </div>
+  <aside class="hero-aside" aria-label="专题索引">
+    <span class="map-label">TOPIC INDEX</span>
+    <svg class="diagram" viewBox="0 0 300 102" aria-hidden="true" focusable="false"><path d="M28 23H110V51H219M28 79H110V51M219 51L265 24M219 51L265 79" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="28" cy="23" r="5"/><circle cx="28" cy="79" r="5"/><circle cx="110" cy="51" r="7"/><circle cx="219" cy="51" r="5"/><circle cx="265" cy="24" r="6"/><circle cx="265" cy="79" r="6"/></svg>
+    <ol><li><a href="{{ '/projects/dsh-ai-assistant/' | relative_url }}"><span>01</span>助手与运维</a></li><li><a href="{{ '/projects/remoteapp-client/' | relative_url }}"><span>02</span>远程应用与桌面</a></li><li><a href="{{ '/projects/rdp-monitor/' | relative_url }}"><span>03</span>远程会话诊断</a></li></ol>
+  </aside>
+</section>
+<section class="section" aria-labelledby="projects-heading">
+  <div class="section-head"><div><p class="eyebrow">01 / 项目</p><h2 id="projects-heading">正在做的项目</h2></div><a href="{{ '/projects/' | relative_url }}">全部项目 →</a></div>
+  {% include project-cards.html %}
+</section>
+<section class="section" aria-labelledby="notes-heading">
+  <div class="section-head"><div><p class="eyebrow">02 / 笔记</p><h2 id="notes-heading">开发笔记</h2></div><a href="{{ '/notes/' | relative_url }}">全部笔记 →</a></div>
+  {% include post-list.html limit=4 %}
+</section>

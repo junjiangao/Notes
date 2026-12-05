@@ -1,0 +1,6 @@
+{% assign entries = site.posts | where_exp: "post", "post.archive_only != true" %}
+<ul class="note-list">
+  {% for post in entries limit:include.limit %}
+  <li><article><div class="note-meta"><span>{{ post.topic }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time></div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.description }}</p></article></li>
+  {% endfor %}
+</ul>

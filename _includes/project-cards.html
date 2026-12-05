@@ -1,0 +1,12 @@
+<div class="card-grid">
+{% for p in site.data.projects %}
+  {% assign project_path = '/projects/' | append: p.slug | append: '/' %}
+  <article class="project-card {{ p.palette }}">
+    <div class="card-top"><span class="num">{{ p.number }}</span><span class="pill">{{ p.status }}</span></div>
+    <p class="card-area">{{ p.area }}</p>
+    <h3><a href="{{ project_path | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    <a class="more" href="{{ project_path | relative_url }}" aria-label="查看 {{ p.title }} 的架构">架构与进展 <span aria-hidden="true">↗</span></a>
+  </article>
+{% endfor %}
+</div>
