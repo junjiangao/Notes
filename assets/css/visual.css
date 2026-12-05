@@ -1,0 +1,108 @@
+/* Editorial shell: bolder navigation and indexes; articles keep a still, readable measure. */
+:root{
+  --bg:#f3f0fb;--surface:#fff;--ink:#18192f;--muted:#514f69;
+  --line:#d9d1ee;--accent:#4a27b4;--wash:#e9e0ff;--focus:#693de2;
+  --plum:#5127ac;--teal:#085b52;--amber:#784410;--btn:#4a27b4
+}
+@media(prefers-color-scheme:dark){
+  :root{--bg:#141224;--surface:#201c33;--ink:#f2eefc;--muted:#ccc4de;--line:#483e60;
+    --accent:#d5bfff;--wash:#2d2250;--focus:#d9ff83;--plum:#d7bfff;--teal:#9cf5de;--amber:#ffda9b}
+}
+.site-header{border-top:3px solid #7351ea;border-top-color:transparent;
+  background:
+    linear-gradient(var(--surface),var(--surface)) padding-box,
+    linear-gradient(100deg,#6139f1,#bd55d6 43%,#17bfa6 75%,#e2df4e) border-box}
+.brand-mark{background:linear-gradient(145deg,#7753f4,#3b2191);box-shadow:0 .2rem .6rem #4825a537}
+nav a[aria-current]{font-weight:700}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(1.1rem,3vw,2.3rem);
+  border:1px solid #302568;border-radius:clamp(1rem,2vw,1.55rem);
+  padding:clamp(1.55rem,4.6vw,4.45rem);color:#f8f7ff;
+  background:radial-gradient(ellipse at 15% 90%,#40379f 0,transparent 67%),
+    radial-gradient(ellipse at 96% 10%,#126f7b 0,transparent 60%),
+    linear-gradient(130deg,#17113b 15%,#1b214f 65%,#103c52);
+  box-shadow:0 1.1rem 3.1rem #1d18452b
+}
+.hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero::before{background-image:linear-gradient(#d8d9ff16 1px,transparent 1px),linear-gradient(90deg,#d8d9ff16 1px,transparent 1px);background-size:24px 24px;
+  mask-image:linear-gradient(100deg,transparent 25%,#000 90%)}
+.hero::after{inset:auto -15% -60% 50%;height:95%;border-radius:50%;background:radial-gradient(ellipse,#53dcb942,transparent 69%)}
+.hero .eyebrow{color:#b4fff1}.hero .signal{background:#d9ff84;box-shadow:0 0 0 .25rem #d9ff8430}
+.hero h1 em{color:#deff9c}.hero .lede{color:#ece9ff}
+.hero a{color:#d8fff6}.hero a:focus-visible{outline-color:#d9ff84}
+.hero .button{color:#171b32;background:#ddff8f;box-shadow:0 .28rem 0 #8baf43;padding-inline:1rem}
+.hero .button:hover{background:#efffc2}
+.hero-aside{
+  max-width:unset;background:#141c3de8;color:#adfff1;border-color:#9a9fcb72;border-radius:1rem;
+  box-shadow:0 .8rem 2rem #0e133450
+}
+.hero-aside .map-label{color:#cbfdf8}
+.hero-aside .diagram{color:#becbff}
+.hero-aside li{border-color:#8d9bdd50}
+.hero-aside li a{color:#f1f4ff}
+.hero-aside li a:hover{color:#d9ff84}
+.hero-aside li span{color:#a4f7e0}
+.section-head .eyebrow{display:inline-block;border:1px solid var(--line);border-radius:2rem;background:var(--wash);padding:.13rem .58rem}
+.project-card{
+  --edge:#6a40dc;--card-bg:#f0e8ff;
+  border-top-color:var(--edge);background:linear-gradient(150deg,var(--card-bg),var(--surface) 68%);
+  position:relative;isolation:isolate
+}
+.project-card.teal{--edge:#139884;--card-bg:#dbf8ee}
+.project-card.amber{--edge:#e49432;--card-bg:#ffeccc}
+.project-card .pill{background:var(--surface)}
+.project-card .card-top{padding-bottom:.2rem;border-bottom:1px solid var(--line)}
+.project-card .num{letter-spacing:-.07em;font-size:1.7rem}
+.project-card:hover,.project-card:focus-within{border-left-color:var(--edge);border-right-color:var(--edge);border-bottom-color:var(--edge);
+  box-shadow:0 .6rem 1.3rem #33275a21}
+.note-list li{padding-inline:.65rem;border-inline-start:3px solid transparent}
+.note-list li:hover,.note-list li:focus-within{background:var(--wash);border-inline-start-color:var(--accent)}
+#dsh .section-head .eyebrow{color:var(--plum)}
+#rust .section-head .eyebrow{color:var(--teal)}
+#practice .section-head .eyebrow{color:var(--amber)}
+.author-card{border-inline-start:4px solid #6c42db;background:linear-gradient(110deg,var(--wash),var(--surface))}
+@media(prefers-color-scheme:dark){
+  .project-card{--edge:#a97fff;--card-bg:#392959}
+  .project-card.teal{--edge:#67ddc5;--card-bg:#183d3b}
+  .project-card.amber{--edge:#f4b858;--card-bg:#433527}
+}
+@media(max-width:50rem){
+  .hero{gap:1.45rem}
+  .hero-aside{max-width:34rem}
+  .hero-aside .diagram{display:block;max-height:5.4rem;margin:.2rem 0 .55rem}
+}
+@media(max-width:35rem){
+  .hero h1{font-size:clamp(1.7rem,8.4vw,2.55rem);line-height:1.19}
+  .hero-aside{padding:.92rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy{animation:hero-enter .62s cubic-bezier(.22,1,.36,1) both}
+  .hero-aside{animation:hero-enter .72s .12s cubic-bezier(.22,1,.36,1) both}
+  .diagram-tracks{animation:diagram-enter .85s .23s ease-out both}
+  .diagram-tracks path[pathLength]{stroke-dasharray:1;animation:draw-route 1.08s .3s ease-out both}
+  .diagram-pins{animation:diagram-enter .62s .54s ease-out both}
+  .diagram-signal{transform-box:fill-box;transform-origin:center;animation:signal-ring 1.15s .65s ease-out both}
+  .project-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+  .hero .button,.repo-link,nav a,.note-list li{transition:background-color .17s ease,color .17s ease,border-color .17s ease}
+  .hero .button{transition:background-color .17s ease,transform .17s ease,box-shadow .17s ease}
+  .hero .button:hover{transform:translateY(-2px);box-shadow:0 .42rem 0 #8baf43}
+  .hero .button:active{transform:translateY(2px);box-shadow:0 .14rem 0 #8baf43}
+  @supports(animation-timeline:view()){
+    .section-head{animation:section-enter linear both;animation-timeline:view();animation-range:entry 0% cover 23%}
+  }
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .project-card:hover{transform:translateY(-4px)}
+}
+@keyframes hero-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes draw-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes diagram-enter{from{opacity:.2}to{opacity:1}}
+@keyframes signal-ring{from{transform:scale(.72);opacity:.85}to{transform:scale(1.85);opacity:0}}
+@keyframes section-enter{from{opacity:.72;transform:translateY(.7rem)}to{opacity:1;transform:none}}
+@media(forced-colors:active){
+  .site-header{border-top-color:CanvasText}
+  .hero,.hero-aside,.project-card,.author-card{background:Canvas;color:CanvasText;border-color:CanvasText}
+  .hero :is(a,.eyebrow,em,.lede,.map-label),.hero-aside li span{color:CanvasText}
+  .hero .button{color:LinkText;background:Canvas;border:1px solid LinkText;box-shadow:none}
+  .hero::before,.hero::after,.diagram{display:none}
+}

@@ -5,13 +5,30 @@ redirect_from:
   - /博客/2025/01/07/welcome-to-my-blog.html
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div><p class="eyebrow"><span class="signal" aria-hidden="true"></span> 工程手记 / VOL. 01</p><h1 id="hero-title">把项目做出来，<br><em>也把取舍记下来。</em></h1>
+  <div class="hero-copy"><p class="eyebrow"><span class="signal" aria-hidden="true"></span> 工程手记 / VOL. 01</p><h1 id="hero-title">把项目做出来，<br><em>也把取舍记下来。</em></h1>
     <p class="lede">围绕 Linux 桌面、Windows 远程应用和个人助手，把架构、实现边界和验证结果放在一起。</p>
     <div class="hero-links"><a class="button" href="{{ '/projects/' | relative_url }}">浏览项目 <span aria-hidden="true">↗</span></a><a href="{{ '/notes/' | relative_url }}">阅读开发笔记 →</a></div>
   </div>
   <aside class="hero-aside" aria-label="专题索引">
     <span class="map-label">TOPIC INDEX</span>
-    <svg class="diagram" viewBox="0 0 300 102" aria-hidden="true" focusable="false"><path d="M28 23H110V51H219M28 79H110V51M219 51L265 24M219 51L265 79" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="28" cy="23" r="5"/><circle cx="28" cy="79" r="5"/><circle cx="110" cy="51" r="7"/><circle cx="219" cy="51" r="5"/><circle cx="265" cy="24" r="6"/><circle cx="265" cy="79" r="6"/></svg>
+    <svg class="diagram" viewBox="0 0 320 142" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="map-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="currentColor" stroke-opacity=".13"/></pattern>
+        <linearGradient id="map-route"><stop stop-color="#80ffee"/><stop offset=".54" stop-color="#bcaaff"/><stop offset="1" stop-color="#ddff87"/></linearGradient>
+      </defs>
+      <rect width="320" height="142" rx="12" fill="url(#map-grid)"/>
+      <g class="diagram-tracks" fill="none" stroke="url(#map-route)" stroke-width="2">
+        <path pathLength="1" d="M32 43H99L126 71H196L225 40H279"/>
+        <path pathLength="1" d="M32 99H99L126 71H196L225 102H279"/>
+        <path d="M196 71H279" stroke-dasharray="3 6"/>
+      </g>
+      <g class="diagram-pins" fill="#101937" stroke="url(#map-route)" stroke-width="2">
+        <circle cx="32" cy="43" r="5"/><circle cx="32" cy="99" r="5"/>
+        <circle cx="126" cy="71" r="7"/><circle cx="196" cy="71" r="5"/>
+        <circle cx="279" cy="40" r="5"/><circle cx="279" cy="71" r="5"/><circle cx="279" cy="102" r="5"/>
+      </g>
+      <circle class="diagram-signal" cx="126" cy="71" r="10" fill="none" stroke="#a1fbee" stroke-opacity=".64"/>
+    </svg>
     <ol><li><a href="{{ '/projects/dsh-ai-assistant/' | relative_url }}"><span>01</span>助手与运维</a></li><li><a href="{{ '/projects/remoteapp-client/' | relative_url }}"><span>02</span>远程应用与桌面</a></li><li><a href="{{ '/projects/rdp-monitor/' | relative_url }}"><span>03</span>远程会话诊断</a></li></ol>
   </aside>
 </section>
