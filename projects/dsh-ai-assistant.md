@@ -23,9 +23,9 @@ Rust 运维 CLI → 安装、诊断、升级 → systemd 用户服务
 
 Web 和消息通道虽然使用同一个助手，仍分别处理会话与审批。Web 默认只监听回环地址。安装时可以只选核心组合，之后再按需要加通道；修改一个通道的配置不必重启整个助手，替换运行中的代码则需要受管重启。
 
-Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终稿单独保留；同一工作区或聊天角色还可选用 Hindsight 召回已确认的事实。Discord 默认关闭。详见[会话与投递笔记]({{ '/notes/dsh-im-session-rotation-and-delivery/' | relative_url }})。
+Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终稿单独保留；定时结果现在[在原聊天和话题独立发送](https://github.com/junjiangao/dsh-ai-assistant/commit/87443ad7528558699d712f5d13c1275c24e5d5dc)，不再引用创建任务的消息。同一工作区或聊天角色还可选用 Hindsight 召回已确认的事实。Discord 默认关闭。详见[会话与投递笔记]({{ '/notes/dsh-im-session-rotation-and-delivery/' | relative_url }})。
 
-默认由助手进程直连消息平台；主线也提供独立消息入口，让业务进程在基座版本不变时在线交接。它需要单独配置，不能把直连实例当成已经启用。详见[在线升级笔记]({{ '/notes/dsh-shared-im-upgrade/' | relative_url }})。
+主线已将 DSH 基线更新为 `0.3.0-rc.4`，并加入私有运行时：助手、DSH 与 Profile 作为一套组合准备，在维护窗口切换。项目记录已完成本机切换和运行心跳检查；真实消息收发与模型请求仍需单独验收。维护切换需要停机，与此前只讨论同基座交接的[在线升级笔记]({{ '/notes/dsh-shared-im-upgrade/' | relative_url }})不同。详见[私有运行时与升级事务]({{ '/notes/dsh-private-runtime-generations/' | relative_url }})。
 
 ## 从哪儿上手
 
@@ -33,8 +33,8 @@ Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终�
 
 ## 源码与延伸阅读
 
-- [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/d541d95c4bc67a80c2f7e3611ce22a6457d984c1)
-- [运维 CLI 设计](https://github.com/junjiangao/dsh-ai-assistant/blob/d541d95c4bc67a80c2f7e3611ce22a6457d984c1/docs/design/rust-operations-cli.md)
+- [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/59454937f4cb331905e3e5bf9415d112bd0c4c19)
+- [运维 CLI 设计](https://github.com/junjiangao/dsh-ai-assistant/blob/59454937f4cb331905e3e5bf9415d112bd0c4c19/docs/design/rust-operations-cli.md)
 - [开发笔记：升级什么时候才算成功]({{ '/notes/dsh-upgrade-verification/' | relative_url }})
 - [DSH Tavily：客户端升级与测试]({{ '/notes/dsh-tavily-client-entrypoint/' | relative_url }})
 - [DSH Tavily：搜索提供者]({{ '/notes/dsh-tavily-provider/' | relative_url }})
