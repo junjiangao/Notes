@@ -25,7 +25,7 @@ Web 和消息通道虽然使用同一个助手，仍分别处理会话与审批�
 
 Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终稿单独保留。定时任务保留执行目标，完成后可在同一原始入口的唯一可写替代会话回投，不能将原话题通知发送到其他话题。详见[话题会话迁移与定时结果回投]({{ '/notes/dsh-alpha-thread-schedule-routing/' | relative_url }})。同一工作区或聊天角色还可选用 Hindsight 召回已确认的事实。Discord 默认关闭。
 
-截至 12 月 26 日，公开发行包 [v2026.12.21](https://github.com/junjiangao/dsh-ai-assistant/releases/tag/v2026.12.21) 基于 `0.3.0-rc.4`，主线已适配预发布基座 `0.4.0-alpha.1`。助手、DSH 与 Profile 作为一套私有运行时组合准备，维护窗口内切换；新增 stable、dev、local 更新来源及历史代保留策略。跨基座迁移需另行核对存储兼容性，不能无损切换。项目记录有此前提交的同基座运行心跳检查，真实消息收发和模型请求仍需验收。详见[私有运行时与升级事务]({{ '/notes/dsh-private-runtime-generations/' | relative_url }})和[更新通道与历史代保留]({{ '/notes/dsh-upgrade-channel-and-retention/' | relative_url }})。
+截至 12 月 26 日，GitHub 默认发行包 [v2026.12.25](https://github.com/junjiangao/dsh-ai-assistant/releases/tag/v2026.12.25)（`c485202`）已采用预发布基座 `0.4.0-alpha.1`，此前的 [v2026.12.21](https://github.com/junjiangao/dsh-ai-assistant/releases/tag/v2026.12.21) 仍基于 `0.3.0-rc.4`。助手、DSH 与 Profile 作为一套私有运行时组合准备，维护窗口内切换；新增 stable、dev、local 更新来源及历史代保留策略。跨基座迁移需另行核对存储兼容性，不能无损切换。项目记录有此前提交的同基座运行心跳检查，真实消息收发和模型请求仍需验收。详见[私有运行时与升级事务]({{ '/notes/dsh-private-runtime-generations/' | relative_url }})和[更新通道与历史代保留]({{ '/notes/dsh-upgrade-channel-and-retention/' | relative_url }})。
 
 ## 从哪儿上手
 
