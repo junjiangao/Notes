@@ -23,9 +23,9 @@ Rust 运维 CLI → 安装、诊断、升级 → systemd 用户服务
 
 Web 和消息通道虽然使用同一个助手，仍分别处理会话与审批。Web 默认只监听回环地址。安装时可以只选核心组合，之后再按需要加通道；修改一个通道的配置不必重启整个助手，替换运行中的代码则需要受管重启。
 
-Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终稿单独保留；定时结果现在[在原聊天和话题独立发送](https://github.com/junjiangao/dsh-ai-assistant/commit/87443ad7528558699d712f5d13c1275c24e5d5dc)，不再引用创建任务的消息。同一工作区或聊天角色还可选用 Hindsight 召回已确认的事实。Discord 默认关闭。详见[会话与投递笔记]({{ '/notes/dsh-im-session-rotation-and-delivery/' | relative_url }})。
+Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终稿单独保留。定时任务保留执行目标，完成后可在同一原始入口的唯一可写替代会话回投，不能将原话题通知发送到其他话题。详见[话题会话迁移与定时结果回投]({{ '/notes/dsh-alpha-thread-schedule-routing/' | relative_url }})。同一工作区或聊天角色还可选用 Hindsight 召回已确认的事实。Discord 默认关闭。
 
-主线已将 DSH 基线更新为 `0.3.0-rc.4`，并加入私有运行时：助手、DSH 与 Profile 作为一套组合准备，在维护窗口切换。项目记录已完成本机切换和运行心跳检查；真实消息收发与模型请求仍需单独验收。维护切换需要停机，与此前只讨论同基座交接的[在线升级笔记]({{ '/notes/dsh-shared-im-upgrade/' | relative_url }})不同。详见[私有运行时与升级事务]({{ '/notes/dsh-private-runtime-generations/' | relative_url }})。
+截至 12 月 26 日，公开发行包 [v2026.12.21](https://github.com/junjiangao/dsh-ai-assistant/releases/tag/v2026.12.21) 基于 `0.3.0-rc.4`，主线已适配预发布基座 `0.4.0-alpha.1`。助手、DSH 与 Profile 作为一套私有运行时组合准备，维护窗口内切换；新增 stable、dev、local 更新来源及历史代保留策略。跨基座迁移需另行核对存储兼容性，不能无损切换。项目记录有此前提交的同基座运行心跳检查，真实消息收发和模型请求仍需验收。详见[私有运行时与升级事务]({{ '/notes/dsh-private-runtime-generations/' | relative_url }})和[更新通道与历史代保留]({{ '/notes/dsh-upgrade-channel-and-retention/' | relative_url }})。
 
 ## 从哪儿上手
 
@@ -33,7 +33,9 @@ Telegram 和企业微信的闲置会话可以在原聊天中换新，待发终�
 
 ## 源码与延伸阅读
 
-- [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/59454937f4cb331905e3e5bf9415d112bd0c4c19)
+- [DSH 插件市场：固定提交与更新]({{ '/notes/dsh-plugin-market-pinned-updates/' | relative_url }})
+
+- [公开源码与 README](https://github.com/junjiangao/dsh-ai-assistant/tree/28a0fd00ed2d26f130184437a1ab83e13172d8ca)
 - [运维 CLI 设计](https://github.com/junjiangao/dsh-ai-assistant/blob/59454937f4cb331905e3e5bf9415d112bd0c4c19/docs/design/rust-operations-cli.md)
 - [开发笔记：升级什么时候才算成功]({{ '/notes/dsh-upgrade-verification/' | relative_url }})
 - [DSH Tavily：客户端升级与测试]({{ '/notes/dsh-tavily-client-entrypoint/' | relative_url }})
