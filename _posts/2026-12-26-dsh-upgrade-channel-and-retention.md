@@ -11,6 +11,8 @@ permalink: /notes/dsh-upgrade-channel-and-retention/
 project: /projects/dsh-ai-assistant/
 ---
 
+> 后续更新（2026-12-31）：本文保留 12 月 26 日的源码快照；当前 PTC 会话、双协议 Telegram、SemVer 发行和 stable/dev/source 更新通道见[最新架构笔记]({{ '/notes/dsh-native-ptc-architecture-2026-12-31/' | relative_url }})。
+
 私有运行时解决的是助手、DSH 与 Profile 作为一组制品切换的问题。后续运维还要回答三件事：下次更新从哪来、准备阶段看到的是哪个目标、哪些旧版本还需要保留。
 
 ## 已部署来源与下一次更新来源

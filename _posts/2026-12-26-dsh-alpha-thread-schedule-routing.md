@@ -11,6 +11,8 @@ permalink: /notes/dsh-alpha-thread-schedule-routing/
 project: /projects/dsh-ai-assistant/
 ---
 
+> 后续更新（2026-12-31）：本文保留 12 月 26 日的源码快照；当前 PTC 会话、双协议 Telegram、SemVer 发行和 stable/dev/source 更新通道见[最新架构笔记]({{ '/notes/dsh-native-ptc-architecture-2026-12-31/' | relative_url }})。
+
 在 Telegram 的同一个 topic 内执行 `/new`，用户仍在同一个物理聊天界面，但助手已经切换到新的 DSH 会话。定时任务的执行目标没有因此改变。要让结果仍然显示在原话题，发送通知的路由与任务执行目标需要分别管理。
 
 ## 保持执行目标，重新检查发送入口
